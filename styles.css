@@ -166,6 +166,7 @@ a {
 .tiles > li:nth-child(4) { animation-delay: 0.29s; }
 .tiles > li:nth-child(5) { animation-delay: 0.34s; }
 .tiles > li:nth-child(6) { animation-delay: 0.39s; }
+.tiles > li:nth-child(7) { animation-delay: 0.44s; }
 
 .tile {
   --c-bg: hsl(var(--hue) 42% 30%);
@@ -429,6 +430,39 @@ a.tile:hover .art-snip .cursor {
   transform: translate(6px, 4px);
 }
 
+/* mde */
+.art-term .bar {
+  fill: var(--c-line);
+  opacity: 0.35;
+}
+.art-term .prompt {
+  fill: none;
+  stroke: var(--c-fill);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-term .line {
+  opacity: 0.75;
+}
+.art-term .caret {
+  fill: var(--c-fill);
+  animation: blink 1s steps(1) infinite;
+}
+.art-term .bubble {
+  fill: none;
+  stroke: var(--c-line);
+  stroke-width: 1.6;
+}
+.art-term .bubble-me {
+  transform: translateY(4px);
+  opacity: 0;
+}
+a.tile:hover .art-term .bubble-me {
+  transform: none;
+  opacity: 1;
+}
+
 /* Mandelbrot */
 .tile-art--canvas .mandel {
   position: absolute;
@@ -486,6 +520,12 @@ a.tile:hover .mandel {
 @keyframes march {
   to {
     stroke-dashoffset: -11;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
 
