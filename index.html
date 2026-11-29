@@ -3,202 +3,152 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Unitmax — portfolio of games, tools, and experiments."
-    />
-    <title>Unitmax — Portfolio</title>
+    <meta name="description" content="Unitmax — games, tools, and experiments." />
+    <title>unitmax</title>
     <link rel="stylesheet" href="./fonts/fonts.css" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="./script.js" defer></script>
   </head>
-  <body id="top">
-    <svg class="technical-backdrop" viewBox="0 0 1440 980" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id="fine-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-          <path d="M48 0H0V48" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.12" />
-        </pattern>
-      </defs>
-      <rect width="1440" height="980" fill="url(#fine-grid)" />
-      <path d="M112 176H418L502 260H736" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <path d="M840 126H1038L1118 206H1328" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <path d="M186 688H382L462 608H704L774 538H948" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <path d="M968 766H1162L1254 674H1378" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <circle cx="418" cy="176" r="4" fill="currentColor" />
-      <circle cx="736" cy="260" r="4" fill="currentColor" />
-      <circle cx="1038" cy="126" r="4" fill="currentColor" />
-      <circle cx="462" cy="608" r="4" fill="currentColor" />
-      <circle cx="948" cy="538" r="4" fill="currentColor" />
-      <circle cx="1254" cy="674" r="4" fill="currentColor" />
-    </svg>
-
-    <aside class="sidebar" aria-label="Site navigation">
-      <a class="brand" href="#home" data-target="home" aria-label="Unitmax — home">
+  <body>
+    <header class="top">
+      <a class="brand" href="./" aria-label="unitmax — home">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-text">unitmax<span class="brand-text-mark">/</span></span>
+        <span>unitmax<span class="brand-slash">/</span></span>
       </a>
-
-      <nav class="side-nav" aria-label="Primary">
-        <a href="#about" class="side-nav-link" data-target="about">
-          <span class="side-nav-num">01</span><span class="side-nav-text">about</span>
-        </a>
-        <a href="#work" class="side-nav-link" data-target="work">
-          <span class="side-nav-num">02</span><span class="side-nav-text">work</span>
-        </a>
-        <a href="#contact" class="side-nav-link" data-target="contact">
-          <span class="side-nav-num">03</span><span class="side-nav-text">contact</span>
-        </a>
-      </nav>
-
-      <div class="status" aria-label="Status: available">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="status-text">Available</span>
-      </div>
-    </aside>
+      <a class="top-link" href="https://github.com/UnitMax" target="_blank" rel="noopener">github ↗</a>
+    </header>
 
     <main class="shell">
-      <section class="hero" id="home" aria-labelledby="hero-heading">
-        <div class="hero-inner">
-          <p class="eyebrow stagger" style="--i:0">
-            <span class="eyebrow-text">Personal portfolio</span>
-            <span class="eyebrow-tag">2026</span>
-          </p>
-
-          <h1 id="hero-heading" class="hero-title stagger" style="--i:1">
-            Unitmax
-          </h1>
-
-          <p class="hero-sub stagger" style="--i:2">
-            I build software, games, tools, and experiments with a practical eye for shipping.
-          </p>
-
-          <ul class="hero-meta stagger" style="--i:3" aria-label="Focus areas">
-            <li>Games</li>
-            <li>Tools</li>
-            <li>Experiments</li>
-          </ul>
-
-          <div class="hero-actions stagger" style="--i:4">
-            <a class="btn btn-primary" href="#work">
-              <span>View work</span>
-              <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="btn btn-ghost" href="#contact">
-              <span>Get in touch</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <svg class="hero-diagram" viewBox="0 0 520 420" focusable="false">
-            <path class="diagram-line" d="M50 88H178L224 134H342L390 86H470" />
-            <path class="diagram-line" d="M78 238H168L226 180H326L382 236H462" />
-            <path class="diagram-line" d="M124 330H256L306 280H438" />
-            <rect class="diagram-box" x="164" y="112" width="108" height="58" rx="6" />
-            <rect class="diagram-box" x="300" y="208" width="96" height="58" rx="6" />
-            <circle class="diagram-node" cx="178" cy="88" r="5" />
-            <circle class="diagram-node" cx="342" cy="134" r="5" />
-            <circle class="diagram-node" cx="226" cy="180" r="5" />
-            <circle class="diagram-node" cx="306" cy="280" r="5" />
-            <circle class="diagram-node" cx="438" cy="330" r="5" />
-          </svg>
-        </div>
+      <section class="hero">
+        <h1 class="wordmark">unitmax</h1>
+        <p class="tagline">games, tools, experiments, and slop</p>
       </section>
 
-      <section class="section" id="about" aria-labelledby="about-heading">
-        <header class="section-head">
-          <span class="section-num">01 —</span>
-          <h2 id="about-heading" class="section-title">About</h2>
-        </header>
-        <div class="about-main">
-          <p class="about-lede">
-            I build software <em>among other things</em>.
-          </p>
-          <p class="about-body">
-            I build, ship, and occasionally break things (not at my day job though) — mostly software. The hand-craft-every-line era of coding is winding down, and the new loop — <em>think, describe, generate, iterate, ship</em> — is here to stay (notice the em dashes?).
-          </p>
-          <p class="about-body">
-            A decade of classical engineering still lives in my hands, but most of my keyboard time these days goes into pairing with AI. Fewer characters typed, more decisions made, faster things out in the world. Suits me.
-          </p>
-          <ul class="about-tags" aria-label="How I work">
-            <li>AI-first</li>
-            <li>Build &amp; ship</li>
-            <li>Prototypes</li>
-            <li>Tooling</li>
-            <li>Product</li>
-            <li>Side quests</li>
-            <li>Games</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section" id="work" aria-labelledby="work-heading">
-        <header class="section-head">
-          <span class="section-num">02 —</span>
-          <h2 id="work-heading" class="section-title">Work</h2>
-        </header>
-
-        <div class="subsection">
-          <div class="subsection-head">
-            <div>
-              <h3 class="subsection-title">Games</h3>
-              <p class="subsection-sub">Play some fun games here.</p>
+      <ul class="tiles" aria-label="Things I've made">
+        <!-- Pure Pour -->
+        <li>
+          <a class="tile" href="./games/pure-pour/" style="--hue: 196">
+            <div class="tile-art" aria-hidden="true">
+              <svg viewBox="0 0 240 180" class="art art-pour">
+                <g transform="translate(116 98) rotate(-28)">
+                  <g class="flask">
+                    <path d="M0 -14H80a14 14 0 0 1 0 28H0" class="stroke" />
+                    <path d="M0 -17v34" class="stroke" />
+                    <path d="M3 -2q10 -3 20 0t22 0v13H3z" class="fill-a" />
+                  </g>
+                </g>
+                <path class="stream" d="M110 108c-10 8-18 18-22 34" />
+                <g class="glass">
+                  <path d="M58 120h52l-6 44H64z" class="stroke" />
+                  <path d="M61 144h46l-3 20H64z" class="fill-b" />
+                  <path class="wave" d="M61 144q6-4 11.5 0t11.5 0t11.5 0t11.5 0" />
+                </g>
+                <circle cx="190" cy="56" r="3" class="dot" />
+                <circle cx="206" cy="76" r="2" class="dot" />
+                <circle cx="178" cy="40" r="2" class="dot" />
+              </svg>
+              <span class="tile-tag">game</span>
             </div>
-            <span class="subsection-count" data-count-for="games-grid">—</span>
-          </div>
-          <div id="games-grid" class="card-grid"></div>
-        </div>
+            <h2 class="tile-title">Pure Pour</h2>
+          </a>
+        </li>
 
-        <div class="subsection">
-          <div class="subsection-head">
-            <div>
-              <h3 class="subsection-title">Projects</h3>
-              <p class="subsection-sub">
-                Small tools, extensions, and quality-of-life builds.
-              </p>
+        <!-- Mandelbrot -->
+        <li>
+          <a class="tile" href="./games/mandelbrot/" style="--hue: 236">
+            <div class="tile-art tile-art--canvas" aria-hidden="true">
+              <canvas class="mandel" width="480" height="360"></canvas>
+              <span class="tile-tag">game</span>
             </div>
-            <span class="subsection-count" data-count-for="projects-grid">—</span>
+            <h2 class="tile-title">Infinite Mandelbrot</h2>
+          </a>
+        </li>
+
+        <!-- LostButtonFoundry -->
+        <li>
+          <a class="tile" href="https://github.com/UnitMax/LostButtonFoundry" target="_blank" rel="noopener" style="--hue: 172">
+            <div class="tile-art" aria-hidden="true">
+              <svg viewBox="0 0 240 180" class="art art-map">
+                <path d="M40 46l52-16 56 16 52-16v104l-52 16-56-16-52 16z" class="stroke" />
+                <path d="M92 30v104M148 46v104" class="stroke thin" />
+                <path d="M52 112c20-6 30-30 52-28s28 24 48 18 22-26 40-30" class="route" />
+                <g class="pin">
+                  <path d="M150 40c-14 0-22 10-22 21 0 15 22 35 22 35s22-20 22-35c0-11-8-21-22-21z" class="fill-a" />
+                  <circle cx="150" cy="61" r="7" class="hole" />
+                </g>
+              </svg>
+              <span class="tile-tag">extension</span>
+            </div>
+            <h2 class="tile-title">LostButtonFoundry</h2>
+          </a>
+        </li>
+
+        <!-- PictBake -->
+        <li>
+          <a class="tile" href="https://github.com/UnitMax/PictBake" target="_blank" rel="noopener" style="--hue: 212">
+            <div class="tile-art" aria-hidden="true">
+              <svg viewBox="0 0 240 180" class="art art-bake">
+                <g class="card-from">
+                  <rect x="34" y="52" width="66" height="76" rx="6" class="stroke" />
+                  <path d="M42 112l16-18 12 12 8-8 14 14" class="stroke thin" />
+                  <circle cx="82" cy="70" r="6" class="stroke thin" />
+                  <text x="67" y="146" class="label">.webp</text>
+                </g>
+                <path class="arrow" d="M108 90h22m-8-8l8 8-8 8" />
+                <g class="card-to">
+                  <rect x="140" y="52" width="66" height="76" rx="6" class="fill-a" />
+                  <path d="M148 112l16-18 12 12 8-8 14 14" class="ink thin" />
+                  <circle cx="188" cy="70" r="6" class="ink thin" />
+                  <text x="173" y="146" class="label">.png</text>
+                </g>
+                <path class="steam" d="M160 42c-4-6 4-10 0-16M173 42c-4-6 4-10 0-16M186 42c-4-6 4-10 0-16" />
+              </svg>
+              <span class="tile-tag">extension</span>
+            </div>
+            <h2 class="tile-title">PictBake</h2>
+          </a>
+        </li>
+
+        <!-- SnipCaddy -->
+        <li>
+          <a class="tile" href="https://github.com/UnitMax/SnipCaddy" target="_blank" rel="noopener" style="--hue: 258">
+            <div class="tile-art" aria-hidden="true">
+              <svg viewBox="0 0 240 180" class="art art-snip">
+                <rect x="30" y="28" width="180" height="124" rx="8" class="stroke thin" />
+                <path d="M30 44h180" class="stroke thin" />
+                <circle cx="40" cy="36" r="2.5" class="dot" />
+                <circle cx="49" cy="36" r="2.5" class="dot" />
+                <circle cx="58" cy="36" r="2.5" class="dot" />
+                <g class="marquee">
+                  <rect x="70" y="64" width="100" height="62" class="select" />
+                  <rect x="66" y="60" width="8" height="8" class="handle" />
+                  <rect x="166" y="60" width="8" height="8" class="handle" />
+                  <rect x="66" y="122" width="8" height="8" class="handle" />
+                  <rect x="166" y="122" width="8" height="8" class="handle" />
+                </g>
+                <path class="cursor" d="M170 126l0 24 6-6 5 11 5-2-5-11 9 0z" />
+              </svg>
+              <span class="tile-tag">windows app</span>
+            </div>
+            <h2 class="tile-title">SnipCaddy</h2>
+          </a>
+        </li>
+
+        <!-- Placeholder -->
+        <li>
+          <div class="tile tile--soon" aria-disabled="true">
+            <div class="tile-art" aria-hidden="true">
+              <span class="soon-mark">?</span>
+            </div>
+            <h2 class="tile-title">Coming soon</h2>
           </div>
-          <div id="projects-grid" class="card-grid"></div>
-        </div>
-      </section>
-
-      <section class="section" id="contact" aria-labelledby="contact-heading">
-        <header class="section-head">
-          <span class="section-num">03 —</span>
-          <h2 id="contact-heading" class="section-title">Contact</h2>
-        </header>
-        <p class="lede">
-          Want to collaborate, talk shop, or just say hi? GitHub is the fastest signal for now — I'll wire up more channels here over time.
-        </p>
-        <ul class="contact-list">
-          <li class="contact-row">
-            <span class="contact-row-num">01</span>
-            <span class="contact-row-label">GitHub</span>
-            <span class="contact-row-rule" aria-hidden="true"></span>
-            <a class="contact-row-link" href="https://github.com/UnitMax" target="_blank" rel="noopener" aria-label="GitHub">
-              <span class="contact-row-handle">@UnitMax</span>
-              <span class="contact-row-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li class="contact-row">
-            <span class="contact-row-num">02</span>
-            <span class="contact-row-label">Resume</span>
-            <span class="contact-row-rule" aria-hidden="true"></span>
-            <a class="contact-row-link" href="#" aria-label="Resume">
-              <span class="contact-row-handle">resume.pdf</span>
-              <span class="contact-row-arrow" aria-hidden="true">↓</span>
-            </a>
-          </li>
-        </ul>
-      </section>
-
-      <footer class="footer">
-        <div class="footer-row">
-          <span class="footer-mark">© 2026 — Unitmax</span>
-          <span class="footer-tag">Built from scratch · /portfolio.v2</span>
-        </div>
-      </footer>
+        </li>
+      </ul>
     </main>
+
+    <footer class="footer">
+      <span>© 2026 unitmax</span>
+      <a href="https://github.com/UnitMax" target="_blank" rel="noopener">@UnitMax ↗</a>
+    </footer>
   </body>
 </html>
