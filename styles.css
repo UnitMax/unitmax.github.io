@@ -167,6 +167,7 @@ a {
 .tiles > li:nth-child(5) { animation-delay: 0.34s; }
 .tiles > li:nth-child(6) { animation-delay: 0.39s; }
 .tiles > li:nth-child(7) { animation-delay: 0.44s; }
+.tiles > li:nth-child(8) { animation-delay: 0.49s; }
 
 .tile {
   --c-bg: hsl(var(--hue) 42% 30%);
@@ -461,6 +462,23 @@ a.tile:hover .art-snip .cursor {
 a.tile:hover .art-term .bubble-me {
   transform: none;
   opacity: 1;
+}
+
+/* Lift3D */
+.art-lift .ridge {
+  opacity: 0.55;
+}
+.art-lift .snow {
+  opacity: 0.35;
+}
+.art-lift .bubble {
+  opacity: 0.8;
+}
+.art-lift .grip {
+  fill: var(--c-line);
+}
+a.tile:hover .art-lift .chair {
+  transform: translate(37px, -4px);
 }
 
 /* Mandelbrot */
