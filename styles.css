@@ -170,11 +170,6 @@ a {
 .tiles > li:nth-child(8) { animation-delay: 0.49s; }
 
 .tile {
-  --c-bg: hsl(var(--hue) 42% 30%);
-  --c-deep: hsl(var(--hue) 48% 20%);
-  --c-line: hsl(var(--hue) 70% 92%);
-  --c-fill: hsl(var(--hue) 75% 72%);
-  --c-fill-2: hsl(calc(var(--hue) + 28) 70% 66%);
   display: block;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -210,19 +205,7 @@ a.tile:focus-visible {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 30% 20%, var(--c-bg), var(--c-deep));
-}
-
-.tile-art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 20px 20px;
-  pointer-events: none;
+  background: #192345;
 }
 
 .tile-tag {
@@ -233,8 +216,8 @@ a.tile:focus-visible {
   padding: 0.18rem 0.45rem;
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.18);
-  color: var(--c-line);
+  background: rgba(12, 19, 42, 0.72);
+  color: #fff;
   font-family: var(--font-mono);
   font-size: 0.64rem;
   letter-spacing: 0.06em;
@@ -252,15 +235,16 @@ a.tile:focus-visible {
 
 @media (max-width: 560px) {
   .tiles {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
   }
   .tile {
     border-radius: 12px;
   }
   .tile-title {
-    padding: 0.6rem 0.7rem 0.7rem;
-    font-size: 0.9rem;
+    padding: 0.6rem min(2.5vw, 0.7rem) 0.7rem;
+    font-size: min(3.75vw, 0.9rem);
+    overflow-wrap: anywhere;
   }
   .tile-tag {
     display: none;
@@ -279,10 +263,6 @@ a.tile:focus-visible {
   background: transparent;
 }
 
-.tile--soon .tile-art::before {
-  display: none;
-}
-
 .soon-mark {
   color: var(--line-strong);
   font-size: 4rem;
@@ -297,201 +277,71 @@ a.tile:focus-visible {
 /* =========================================================
    Illustrations
    ========================================================= */
-.art {
+.art, .mandel {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  transition: transform .75s var(--ease);
 }
 
-.art * {
-  transition: transform 0.6s var(--ease), opacity 0.4s var(--ease);
-  transform-box: fill-box;
+.mandel {
+  image-rendering: pixelated;
+  transform-origin: 47% 39%;
+  transition-duration: 2.4s;
 }
 
-.art .stroke,
-.art .thin,
-.art .route,
-.art .stream,
-.art .arrow,
-.art .steam,
-.art .wave,
-.art .cursor {
-  fill: none;
-  stroke: var(--c-line);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.art .thin {
-  stroke-width: 1.6;
-}
-
-.art .ink {
-  stroke: var(--c-deep);
-}
-
-.art .fill-a {
-  fill: var(--c-fill);
-}
-
-.art .fill-b {
-  fill: var(--c-fill-2);
-}
-
-.art .dot {
-  fill: var(--c-line);
-  opacity: 0.7;
-}
-
-.art .label {
-  fill: var(--c-line);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-anchor: middle;
-  opacity: 0.8;
-}
-
-/* Pure Pour */
-.art-pour .flask {
-  transform-origin: 0% 50%;
-}
-.art-pour .stream {
-  stroke: var(--c-fill);
-  stroke-width: 4;
-  stroke-dasharray: 6 6;
-  animation: flow 1.2s linear infinite paused;
-}
-.art-pour .wave {
-  stroke: var(--c-fill-2);
-  stroke-width: 2;
-}
-a.tile:hover .art-pour .flask {
-  transform: rotate(-8deg);
-}
-a.tile:hover .art-pour .stream {
-  animation-play-state: running;
-}
-
-/* Map */
-.art-map .route {
-  stroke: var(--c-fill);
-  stroke-dasharray: 5 7;
-}
-.art-map .pin {
-  transform-origin: 50% 100%;
-}
-.art-map .hole {
-  fill: var(--c-deep);
-}
-a.tile:hover .art-map .pin {
-  animation: bounce 0.9s var(--ease) infinite;
-}
-
-/* PictBake */
-.art-bake .steam {
-  stroke-width: 1.8;
+.blink, .click, .led, .ping, .glint {
   opacity: 0;
 }
-.art-bake .arrow {
-  stroke: var(--c-fill);
-}
-a.tile:hover .art-bake .steam {
-  opacity: 0.7;
-  transform: translateY(-4px);
-}
-a.tile:hover .art-bake .arrow {
-  transform: translateX(4px);
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile:is(:hover, :focus-visible) .art {
+    transform: scale(1.05);
+  }
+
+  .tile:is(:hover, :focus-visible) .mandel {
+    transform: scale(1.85);
+  }
+
+  .stream { animation: flow .65s linear infinite; }
+  .glint, .click, .ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 2.6s steps(6) infinite;
+  }
+  .late { animation-delay: -1.3s; }
+  .snow { animation: snowfall 5s linear infinite; }
+  .trail { animation: travel 3.4s steps(40) infinite; }
+  .sheen { animation: shine 5s ease-in-out infinite; }
+  .tile:is(:hover, :focus-visible) .sheen { animation-duration: 2s; }
+  .blink { animation: blink 4s steps(1) infinite; }
+  .led { animation: glow 1.4s steps(5) infinite alternate; }
 }
 
-/* SnipCaddy */
-.art-snip .select {
-  fill: rgba(255, 255, 255, 0.08);
-  stroke: var(--c-fill);
-  stroke-width: 2;
-  stroke-dasharray: 6 5;
-  animation: march 1s linear infinite paused;
+@keyframes flow {
+  to { stroke-dashoffset: -62; }
 }
-.art-snip .handle {
-  fill: var(--c-line);
+@keyframes pulse {
+  0%, 62% { transform: scale(.4); opacity: 0; }
+  78% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
 }
-.art-snip .cursor {
-  fill: var(--c-deep);
-  stroke-width: 1.8;
+@keyframes snowfall {
+  to { transform: translate(172px, 213px); }
 }
-.art-snip .marquee {
-  transform-origin: 0 0;
+@keyframes travel {
+  80%, 100% { stroke-dashoffset: -441; }
 }
-a.tile:hover .art-snip .select {
-  animation-play-state: running;
+@keyframes shine {
+  35%, 100% { transform: translateX(840px); }
 }
-a.tile:hover .art-snip .cursor {
-  transform: translate(6px, 4px);
+@keyframes blink {
+  92% { opacity: 1; }
+  95% { opacity: 0; }
 }
-
-/* mde */
-.art-term .bar {
-  fill: var(--c-line);
-  opacity: 0.35;
-}
-.art-term .prompt {
-  fill: none;
-  stroke: var(--c-fill);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.art-term .line {
-  opacity: 0.75;
-}
-.art-term .caret {
-  fill: var(--c-fill);
-  animation: blink 1s steps(1) infinite;
-}
-.art-term .bubble {
-  fill: none;
-  stroke: var(--c-line);
-  stroke-width: 1.6;
-}
-.art-term .bubble-me {
-  transform: translateY(4px);
-  opacity: 0;
-}
-a.tile:hover .art-term .bubble-me {
-  transform: none;
-  opacity: 1;
-}
-
-/* Lift3D */
-.art-lift .ridge {
-  opacity: 0.55;
-}
-.art-lift .snow {
-  opacity: 0.35;
-}
-.art-lift .bubble {
-  opacity: 0.8;
-}
-.art-lift .grip {
-  fill: var(--c-line);
-}
-a.tile:hover .art-lift .chair {
-  transform: translate(37px, -4px);
-}
-
-/* Mandelbrot */
-.tile-art--canvas .mandel {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: scale(1);
-  transition: transform 1.6s var(--ease);
-}
-a.tile:hover .mandel {
-  transform: scale(1.35);
+@keyframes glow {
+  to { opacity: .9; }
 }
 
 /* =========================================================
@@ -529,35 +379,9 @@ a.tile:hover .mandel {
   }
 }
 
-@keyframes flow {
-  to {
-    stroke-dashoffset: -12;
-  }
-}
-
-@keyframes march {
-  to {
-    stroke-dashoffset: -11;
-  }
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-8px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
+  a.tile:is(:hover, :focus-visible) { transform: none !important; }
+
   *,
   *::before,
   *::after {

@@ -27,25 +27,14 @@
       <ul class="tiles" aria-label="Things I've made">
         <!-- Pure Pour -->
         <li>
-          <a class="tile" href="./games/pure-pour/" style="--hue: 196">
+          <a class="tile" href="./games/pure-pour/">
             <div class="tile-art" aria-hidden="true">
-              <svg viewBox="0 0 240 180" class="art art-pour">
-                <g transform="translate(116 98) rotate(-28)">
-                  <g class="flask">
-                    <path d="M0 -14H80a14 14 0 0 1 0 28H0" class="stroke" />
-                    <path d="M0 -17v34" class="stroke" />
-                    <path d="M3 -2q10 -3 20 0t22 0v13H3z" class="fill-a" />
-                  </g>
-                </g>
-                <path class="stream" d="M110 108c-10 8-18 18-22 34" />
-                <g class="glass">
-                  <path d="M58 120h52l-6 44H64z" class="stroke" />
-                  <path d="M61 144h46l-3 20H64z" class="fill-b" />
-                  <path class="wave" d="M61 144q6-4 11.5 0t11.5 0t11.5 0t11.5 0" />
-                </g>
-                <circle cx="190" cy="56" r="3" class="dot" />
-                <circle cx="206" cy="76" r="2" class="dot" />
-                <circle cx="178" cy="40" r="2" class="dot" />
+              <svg viewBox="0 0 584 438" class="art">
+                <image href="./art/pour.webp" width="584" height="438"/>
+                <path class="stream" d="M357 87Q287 94 288 160M288 195V273" stroke="#dcffff" stroke-width="9" stroke-dasharray="14 48" fill="none"/>
+                <defs><path id="spark" d="M-4-22H4V-5H18V4H4V21H-4V4H-18V-5H-4Z" fill="#ffffdf"/></defs>
+                <use class="glint" href="#spark" x="380" y="200"/>
+                <use class="glint late" href="#spark" x="209" y="292"/>
               </svg>
               <span class="tile-tag">game</span>
             </div>
@@ -55,9 +44,9 @@
 
         <!-- Mandelbrot -->
         <li>
-          <a class="tile" href="./games/mandelbrot/" style="--hue: 236">
-            <div class="tile-art tile-art--canvas" aria-hidden="true">
-              <canvas class="mandel" width="480" height="360"></canvas>
+          <a class="tile" href="./games/mandelbrot/">
+            <div class="tile-art" aria-hidden="true">
+              <canvas class="mandel" width="160" height="120"></canvas>
               <span class="tile-tag">game</span>
             </div>
             <h2 class="tile-title">Infinite Mandelbrot</h2>
@@ -66,21 +55,16 @@
 
         <!-- Lift3D -->
         <li>
-          <a class="tile" href="./games/lift3d/" style="--hue: 204">
+          <a class="tile" href="./games/lift3d/">
             <div class="tile-art" aria-hidden="true">
-              <svg viewBox="0 0 240 180" class="art art-lift">
-                <path d="M-4 150l48-44 26 20 50-52 42 40 24-20 58 50" class="stroke thin ridge" />
-                <path d="M-4 168q60-20 124-12t124-18v46H-4z" class="fill-b snow" />
-                <path d="M186 42v104M172 42h28" class="stroke" />
-                <path d="M-4 62L244 35" class="stroke thin" />
-                <circle cx="178" cy="46" r="3" class="dot" />
-                <circle cx="194" cy="44" r="3" class="dot" />
-                <g class="chair">
-                  <path d="M84 52v34" class="stroke" />
-                  <path d="M62 116c-2-20 8-30 22-30s26 10 26 30z" class="fill-a bubble" />
-                  <path d="M66 92l4 24h34M98 116l4 14h8" class="stroke" />
-                  <rect x="79" y="48" width="10" height="7" rx="2" class="grip" />
-                </g>
+              <svg viewBox="0 0 584 438" class="art">
+                <image href="./art/lift.webp" width="584" height="438"/>
+                <defs>
+                  <pattern id="flakes" width="172" height="213" patternUnits="userSpaceOnUse">
+                    <path d="M6 4h8v8H6zM75 110h6v6h-6zM102 39h11v11h-11zM148 168h7v7h-7zM48 199h9v9h-9z" fill="#fff"/>
+                  </pattern>
+                </defs>
+                <rect class="snow" x="-172" y="-213" width="756" height="651" fill="url(#flakes)"/>
               </svg>
               <span class="tile-tag">simulation</span>
             </div>
@@ -90,16 +74,12 @@
 
         <!-- LostButtonFoundry -->
         <li>
-          <a class="tile" href="https://github.com/UnitMax/LostButtonFoundry" target="_blank" rel="noopener" style="--hue: 172">
+          <a class="tile" href="https://github.com/UnitMax/LostButtonFoundry" target="_blank" rel="noopener">
             <div class="tile-art" aria-hidden="true">
-              <svg viewBox="0 0 240 180" class="art art-map">
-                <path d="M40 46l52-16 56 16 52-16v104l-52 16-56-16-52 16z" class="stroke" />
-                <path d="M92 30v104M148 46v104" class="stroke thin" />
-                <path d="M52 112c20-6 30-30 52-28s28 24 48 18 22-26 40-30" class="route" />
-                <g class="pin">
-                  <path d="M150 40c-14 0-22 10-22 21 0 15 22 35 22 35s22-20 22-35c0-11-8-21-22-21z" class="fill-a" />
-                  <circle cx="150" cy="61" r="7" class="hole" />
-                </g>
+              <svg viewBox="0 0 584 438" class="art">
+                <image href="./art/map.webp" width="584" height="438"/>
+                <path class="trail" d="M161 287L192 259L232 243L266 255L310 246L359 246L378 241L365 208L364 182L392 164L456 155L485 139" fill="none" stroke="#ffbf19" stroke-width="16" stroke-linecap="round" stroke-dasharray="1 440"/>
+                <ellipse class="ping" cx="488" cy="139" rx="38" ry="15" fill="none" stroke="#fff9a4" stroke-width="7"/>
               </svg>
               <span class="tile-tag">extension</span>
             </div>
@@ -109,23 +89,16 @@
 
         <!-- PictBake -->
         <li>
-          <a class="tile" href="https://github.com/UnitMax/PictBake" target="_blank" rel="noopener" style="--hue: 212">
+          <a class="tile" href="https://github.com/UnitMax/PictBake" target="_blank" rel="noopener">
             <div class="tile-art" aria-hidden="true">
-              <svg viewBox="0 0 240 180" class="art art-bake">
-                <g class="card-from">
-                  <rect x="34" y="52" width="66" height="76" rx="6" class="stroke" />
-                  <path d="M42 112l16-18 12 12 8-8 14 14" class="stroke thin" />
-                  <circle cx="82" cy="70" r="6" class="stroke thin" />
-                  <text x="67" y="146" class="label">.webp</text>
+              <svg viewBox="0 0 584 438" class="art">
+                <image href="./art/bake.webp" width="584" height="438"/>
+                <clipPath id="photos">
+                  <path d="M45 134L257 84L294 273L86 321ZM315 56L533 101L486 306L314 271L286 144Z"/>
+                </clipPath>
+                <g clip-path="url(#photos)">
+                  <path class="sheen" d="M-150 0H-80L-195 360H-265ZM-65 0H-45L-160 360H-180Z" fill="#fff" opacity=".38"/>
                 </g>
-                <path class="arrow" d="M108 90h22m-8-8l8 8-8 8" />
-                <g class="card-to">
-                  <rect x="140" y="52" width="66" height="76" rx="6" class="fill-a" />
-                  <path d="M148 112l16-18 12 12 8-8 14 14" class="ink thin" />
-                  <circle cx="188" cy="70" r="6" class="ink thin" />
-                  <text x="173" y="146" class="label">.png</text>
-                </g>
-                <path class="steam" d="M160 42c-4-6 4-10 0-16M173 42c-4-6 4-10 0-16M186 42c-4-6 4-10 0-16" />
               </svg>
               <span class="tile-tag">extension</span>
             </div>
@@ -135,22 +108,13 @@
 
         <!-- SnipCaddy -->
         <li>
-          <a class="tile" href="https://github.com/UnitMax/SnipCaddy" target="_blank" rel="noopener" style="--hue: 258">
+          <a class="tile" href="https://github.com/UnitMax/SnipCaddy" target="_blank" rel="noopener">
             <div class="tile-art" aria-hidden="true">
-              <svg viewBox="0 0 240 180" class="art art-snip">
-                <rect x="30" y="28" width="180" height="124" rx="8" class="stroke thin" />
-                <path d="M30 44h180" class="stroke thin" />
-                <circle cx="40" cy="36" r="2.5" class="dot" />
-                <circle cx="49" cy="36" r="2.5" class="dot" />
-                <circle cx="58" cy="36" r="2.5" class="dot" />
-                <g class="marquee">
-                  <rect x="70" y="64" width="100" height="62" class="select" />
-                  <rect x="66" y="60" width="8" height="8" class="handle" />
-                  <rect x="166" y="60" width="8" height="8" class="handle" />
-                  <rect x="66" y="122" width="8" height="8" class="handle" />
-                  <rect x="166" y="122" width="8" height="8" class="handle" />
-                </g>
-                <path class="cursor" d="M170 126l0 24 6-6 5 11 5-2-5-11 9 0z" />
+              <svg viewBox="0 0 584 438" class="art">
+                <image href="./art/snip.webp" width="584" height="438"/>
+                <use class="glint" href="#spark" x="157" y="79"/>
+                <use class="glint late" href="#spark" x="533" y="201"/>
+                <path class="click" d="M462 329V308M442 338L427 323M438 359H416M485 339L500 324" stroke="#fff897" stroke-width="9"/>
               </svg>
               <span class="tile-tag">windows app</span>
             </div>
@@ -160,25 +124,12 @@
 
         <!-- mde -->
         <li>
-          <a class="tile" href="https://github.com/UnitMax/mde" target="_blank" rel="noopener" style="--hue: 286">
+          <a class="tile" href="https://github.com/UnitMax/mde" target="_blank" rel="noopener">
             <div class="tile-art" aria-hidden="true">
-              <svg viewBox="0 0 240 180" class="art art-term">
-                <rect x="30" y="28" width="180" height="124" rx="8" class="stroke thin" />
-                <path d="M30 44h180M62 44v108M140 44v108M140 98h70" class="stroke thin" />
-                <circle cx="40" cy="36" r="2.5" class="dot" />
-                <circle cx="49" cy="36" r="2.5" class="dot" />
-                <circle cx="58" cy="36" r="2.5" class="dot" />
-                <rect x="37" y="52" width="18" height="5" rx="2.5" class="fill-a" />
-                <rect x="37" y="63" width="18" height="5" rx="2.5" class="bar" />
-                <rect x="37" y="74" width="18" height="5" rx="2.5" class="bar" />
-                <path d="M70 58l5 4-5 4" class="prompt" />
-                <path d="M80 62h34M70 74h48M70 84h28" class="stroke thin line" />
-                <path d="M70 98l5 4-5 4" class="prompt" />
-                <rect x="80" y="97" width="7" height="11" class="caret" />
-                <path d="M148 58l5 4-5 4" class="prompt" />
-                <path d="M158 62h28M148 74h40" class="stroke thin line" />
-                <rect x="148" y="108" width="44" height="14" rx="7" class="bubble" />
-                <rect x="160" y="128" width="42" height="14" rx="7" class="fill-a bubble-me" />
+              <svg viewBox="0 0 584 438" class="art">
+                <image href="./art/mde.webp" width="584" height="438"/>
+                <path class="blink" fill="#030820" d="M259 188H300V244H259ZM326 188H357V244H326Z"/>
+                <path class="led" fill="#d5ffff" d="M279 299H299V318H279Z"/>
               </svg>
               <span class="tile-tag">Agentic Development Environment</span>
             </div>

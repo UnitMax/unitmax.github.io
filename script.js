@@ -7,7 +7,11 @@ function drawMandelbrot(canvas) {
   const img = ctx.createImageData(w, h);
   const data = img.data;
 
-  // Seahorse valley-ish framing, slightly offset for a nicer composition.
+  // Use stepped color bands to match the pixel art.
+  const palette = [
+    [24, 21, 64], [61, 43, 142], [133, 80, 222], [245, 114, 139],
+    [255, 201, 111], [255, 249, 218], [83, 200, 220], [24, 21, 64],
+  ];
   const cx = -0.65;
   const cy = 0;
   const scale = 3.1 / w;
@@ -34,12 +38,15 @@ function drawMandelbrot(canvas) {
         data[o + 1] = 16;
         data[o + 2] = 44;
       } else {
-        // Smooth colouring through navy → blue → ice.
         const nu = i + 1 - Math.log2(Math.log2(x * x + y * y) / 2);
-        const t = Math.min(1, Math.max(0, nu / maxIter)) ** 0.45;
-        data[o] = 26 + 200 * t * t;
-        data[o + 1] = 34 + 200 * t;
-        data[o + 2] = 84 + 171 * Math.sqrt(t);
+        const shade = Math.floor((Math.log1p(nu) * 2.35 - 1.2) * 4);
+        const band = (shade / 4) % (palette.length - 1);
+        const index = Math.floor(band);
+        const a = palette[index];
+        const b = palette[index + 1];
+        for (let channel = 0; channel < 3; channel++) {
+          data[o + channel] = a[channel] + (b[channel] - a[channel]) * (band - index);
+        }
       }
       data[o + 3] = 255;
     }
